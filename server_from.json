@@ -1,0 +1,165 @@
+{
+    "namespace": "server_form",
+
+    "third_party_server_screen@common.base_screen": {
+        "$screen_animations": [ "@server_form.screen_exit_animation_pop_wait" ],
+        "$background_animations": [ "@server_form.screen_exit_animation_pop_wait" ],
+        "$screen_content": "server_form.main_screen_content",
+        "force_render_below": true,
+        "low_frequency_rendering": true,
+        "render_only_when_topmost": false,
+        "render_game_behind": true,
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_cancel",
+                "to_button_id": "button.menu_exit",
+                "mapping_type": "global"
+            }
+        ]
+    },
+
+    "screen_exit_animation_pop_wait": {
+        "anim_type": "offset",
+        "easing": "linear",
+        "duration": 0.1,
+        "from": [ 0, 0 ],
+        "to": [ 0, 0 ],
+        "play_event": "screen.exit_pop",
+        "end_event": "screen.exit_end"
+    },
+
+    "main_screen_content": {
+        "type": "panel",
+        "size": [ "100%", "100%" ],
+        "controls": [
+            {
+                "server_form_factory": {
+                    "type": "factory",
+                    "control_ids": {
+                        "long_form": "@server_form.select_long_form",
+                        "custom_form": "@server_form.custom_form"
+                    }
+                }
+            }
+        ]
+    },
+
+    "select_long_form": {
+        "type": "panel",
+        "controls": [
+            {
+                "default@server_form.long_form": {
+                    "bindings": [
+                        {
+                            "binding_name": "#title_text"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#title_text - 'ui.dbe') = #title_text)",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "omni_ui@omni_ui.omni_ui": {
+                    "bindings": [
+                        {
+                            "binding_name": "#title_text"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(#title_text = 'omni_ui')",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+
+    "long_form": {
+        "type": "panel",
+        "layer": 1,
+        "controls": [
+            {
+                "background@common.empty_panel": {}
+            },
+            {
+                "scroll_panel@common.scrolling_panel": {
+                    "size": [ "100% - 4px", "100% - 2px" ],
+                    "offset": [ 2, 0 ],
+                    "$scrolling_content": "server_form.long_form_content",
+                    "$scroll_bar_right_padding_size": [ 0, 0 ],
+                    "$show_background": false,
+                    "$scroll_speed": 0.5
+                }
+            },
+            {
+                "title@common_dialogue.title_label": {
+                    "offset": [ 0, 4 ],
+                    "text_binding": "#title_text",
+                    "layer": 2,
+                    "font_type": "MinecraftTen",
+                    "font_size": "large",
+                    "color": "#ffffff"
+                }
+            }
+        ]
+    },
+
+    "long_form_content": {
+        "type": "panel",
+        "size": [ "100%", "100%" ],
+        "controls": [
+            {
+                "factory": {
+                    "type": "factory",
+                    "control_ids": {
+                        "default": "@server_form.default_panel"
+                    }
+                }
+            }
+        ]
+    },
+
+    "default_panel": {
+        "type": "panel",
+        "controls": [
+            {
+                "content": {
+                    "type": "panel",
+                    "controls": [
+                        {
+                            "label@common_dialogue.body_label": {
+                                "text_binding": "#body_text",
+                                "font_type": "MinecraftTen",
+                                "font_size": "normal",
+                                "color": "#ffffff"
+                            }
+                        },
+                        {
+                            "buttons@common_dialogue.button_grid": {
+                                "collection_name": "form_buttons",
+                                "grid_dimensions": [ 2, 2 ],
+                                "$grid_collection_length_name": "#form_button_length",
+                                "$button_grid_template": "common_dialogue.stack_panel_button_grid",
+                                "$grid_collection_control_name": "button",
+                                "size": [ "100%", "100%" ]
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+
+    "custom_form": {
+        "type": "panel",
+        "controls": [
+            {
+                "background@common.empty_panel": {}
+            }
+        ]
+    }
+}

@@ -1,0 +1,51 @@
+"big_next_button@custom_server_form.button": {
+    "size": [ 45, 45 ],
+    "sound_name": "ui.arrow",
+    "$default_texture": "textures/ui/arrow_dir",
+    "$hover_texture": "textures/ui/arrow_dirp",
+    "$pressed_texture": "textures/ui/arrow_dirp"
+},
+
+"big_previous_button@custom_server_form.button": {
+    "size": [ 45, 45 ],
+    "sound_name": "ui.arrow",
+    "$default_texture": "textures/ui/arrow_esq",
+    "$hover_texture": "textures/ui/arrow_esqp",
+    "$pressed_texture": "textures/ui/arrow_esqp"
+},
+
+"back_button": {
+    "type": "stack_panel",
+    "offset": [ -6, 0 ],
+    "size": [ 32, 32 ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_right",
+    "collection_name": "form_buttons",
+    "controls": [
+        {
+            "button@custom_server_form.button": {
+                "$default_texture": "textures/ui/closee",
+                "$hover_texture": "textures/ui/closep",
+                "$pressed_texture": "textures/ui/closep",
+                "size": [ 32, 32 ],
+                "collection_index": 0,
+                "bindings": [
+                    {
+                        "binding_type": "collection_details",
+                        "binding_collection_name": "form_buttons"
+                    },
+                    {
+                        "binding_name": "#form_button_text",
+                        "binding_type": "collection",
+                        "binding_collection_name": "form_buttons"
+                    },
+                    {
+                        "binding_type": "view",
+                        "source_property_name": "(#form_button_text = 'ui.dbe.backButton')",
+                        "target_property_name": "#visible"
+                    }
+                ]
+            }
+        }
+    ]
+}

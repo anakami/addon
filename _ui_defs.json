@@ -1,0 +1,6 @@
+{
+    "ui_defs": [
+        "ui/custom_server_form.json",
+        "ui/omni/omni_ui.json"
+    ]
+}

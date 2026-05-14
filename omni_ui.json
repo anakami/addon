@@ -1,0 +1,143 @@
+{
+    "namespace": "omni_ui",
+
+    "omni_ui": {
+        "type": "panel",
+        "size": [ "100%", "100%" ],
+        "controls": [
+            {
+                "omni_panel@omni_ui.omni_panel": {}
+            }
+        ]
+    },
+
+    "omni_panel": {
+        "type": "panel",
+        "size": [ "100%", "100%" ],
+        "controls": [
+            {
+                "background": {
+                    "type": "image",
+                    "texture": "textures/invis",
+                    "size": [ "100%", "100%" ]
+                }
+            },
+            {
+                "title_label": {
+                    "type": "label",
+                    "text": "#title_text",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "offset": [ 0, 10 ],
+                    "color": "#ffaa00",
+                    "font_type": "MinecraftTen",
+                    "font_size": "large",
+                    "shadow": true
+                }
+            },
+            {
+                "close_button@custom_server_form.back_button": {
+                    "collection_index": 3
+                }
+            },
+            {
+                "body_area": {
+                    "type": "panel",
+                    "size": [ "100%", 80 ],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "offset": [0, -30],
+                    "controls": [
+                        {
+                            "body_text": {
+                                "type": "label",
+                                "text": "#body_text",
+                                "anchor_from": "center",
+                                "anchor_to": "center",
+                                "color": "#ffffff",
+                                "font_type": "MinecraftTen",
+                                "font_size": "normal",
+                                "shadow": true,
+                                "text_alignment": "center"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "buttons_area": {
+                    "type": "stack_panel",
+                    "size": [ "100%", 60 ],
+                    "anchor_from": "bottom_middle",
+                    "anchor_to": "bottom_middle",
+                    "offset": [0, -30],
+                    "orientation": "horizontal",
+                    "controls": [
+                        {
+                            "prev_button@custom_server_form.big_previous_button": {
+                                "collection_index": 0
+                            }
+                        },
+                        {
+                            "confirm_button": {
+                                "type": "button",
+                                "size": [ 100, 45 ],
+                                "collection_name": "form_buttons",
+                                "button_mappings": [
+                                    {
+                                        "from_button_id": "button.menu_select",
+                                        "to_button_id": "button.menu_ok",
+                                        "mapping_type": "pressed"
+                                    }
+                                ],
+                                "controls": [
+                                    {
+                                        "default": {
+                                            "type": "image",
+                                            "texture": "textures/invis",
+                                            "size": [ 100, 45 ]
+                                        },
+                                        "hover": {
+                                            "type": "image",
+                                            "texture": "textures/ui/alienp",
+                                            "size": [ 100, 45 ]
+                                        },
+                                        "pressed": {
+                                            "type": "image",
+                                            "texture": "textures/ui/alienp",
+                                            "size": [ 100, 45 ]
+                                        }
+                                    },
+                                    {
+                                        "button_text": {
+                                            "type": "label",
+                                            "text": "§lTRANSFORMAR",
+                                            "anchor_from": "center",
+                                            "anchor_to": "center",
+                                            "color": "#ffffff",
+                                            "font_type": "MinecraftTen",
+                                            "font_size": "normal",
+                                            "shadow": true
+                                        }
+                                    }
+                                ],
+                                "bindings": [
+                                    {
+                                        "binding_type": "collection_details",
+                                        "binding_collection_name": "form_buttons"
+                                    }
+                                ],
+                                "collection_index": 1
+                            }
+                        },
+                        {
+                            "next_button@custom_server_form.big_next_button": {
+                                "collection_index": 2
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}
